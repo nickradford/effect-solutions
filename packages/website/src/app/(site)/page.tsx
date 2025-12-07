@@ -37,11 +37,11 @@ export default async function HomePage() {
   const docs = getAllDocs();
 
   return (
-    <main className="mx-auto max-w-screen-md border-x border-neutral-800 flex-1 flex flex-col w-full min-h-[calc(100vh-8rem)]">
+    <main className="mx-auto max-w-screen-md border-x border-stone-200 dark:border-neutral-800 flex-1 flex flex-col w-full min-h-[calc(100vh-8rem)] bg-white/70 dark:bg-transparent">
       <DocList docs={docs} />
 
       {docs.length === 0 && (
-        <div className="px-6 py-20 text-center text-foreground/50">
+        <div className="px-6 py-20 text-center text-stone-500 dark:text-foreground/50">
           <p>No docs available yet. Please check back soon.</p>
         </div>
       )}

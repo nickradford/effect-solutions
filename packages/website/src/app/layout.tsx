@@ -2,13 +2,39 @@ import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import Script from "next/script";
 import type { ReactNode } from "react";
+import { DEFAULT_THEME, THEME_STORAGE_KEY } from "@/constants/theme";
 import { SITE_URL } from "@/constants/urls";
 import { commitMono, geistMono } from "@/lib/fonts";
+import { ThemeProvider } from "@/lib/theme";
 import "./globals.css";
 
 const siteName = "Effect Solutions";
 const siteDescription =
   "Effect Solutions provides best practices and patterns for building resilient TypeScript applications with Effect.";
+
+const themeInitializationScript = `
+(function () {
+  const storageKey = "${THEME_STORAGE_KEY}";
+  const fallback = "${DEFAULT_THEME}";
+  try {
+    const stored = localStorage.getItem(storageKey);
+    const theme = stored === "light" || stored === "dark" ? stored : fallback;
+    const root = document.documentElement;
+    if (theme === "dark") {
+      root.classList.add("dark");
+    } else {
+      root.classList.remove("dark");
+    }
+    root.dataset.theme = theme;
+    root.style.colorScheme = theme;
+  } catch {
+    const root = document.documentElement;
+    root.classList.add("dark");
+    root.dataset.theme = fallback;
+    root.style.colorScheme = fallback;
+  }
+})();
+`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -58,8 +84,11 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
+        <script
+          dangerouslySetInnerHTML={{ __html: themeInitializationScript }}
+        />
         {process.env.NODE_ENV === "development" && (
           <Script
             src="//unpkg.com/react-grab/dist/index.global.js"
@@ -70,10 +99,12 @@ export default function RootLayout({
         )}
       </head>
       <body
-        className={`${commitMono.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
+        className={`${commitMono.variable} ${geistMono.variable} antialiased bg-stone-50 text-stone-900 dark:bg-background dark:text-foreground`}
       >
-        {children}
-        <Analytics />
+        <ThemeProvider>
+          {children}
+          <Analytics />
+        </ThemeProvider>
       </body>
     </html>
   );

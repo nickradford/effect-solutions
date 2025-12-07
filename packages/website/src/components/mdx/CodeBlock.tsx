@@ -23,12 +23,16 @@ export function CodeBlock({
     async function highlight() {
       const result = await codeToHtml(normalizedCode, {
         lang: language,
-        theme: "github-dark-default",
+        themes: {
+          light: "github-light-default",
+          dark: "github-dark-default",
+        },
+        defaultColor: "light",
         transformers: [transformerAnnotations()],
       });
       const sanitizedHtml = result
-        .replace(/background-color:[^;"]*;?/gi, "") // drop inline backgrounds so theme controls it
-        .replace(/\s*tabindex="[^"]*"/gi, ""); // prevent focus rings on generated pre elements
+        .replace(/background-color:[^;"]*;?/gi, "")
+        .replace(/\s*tabindex="[^"]*"/gi, "");
       setHtml(sanitizedHtml);
     }
     highlight();
@@ -37,10 +41,10 @@ export function CodeBlock({
   if (!html) {
     return (
       <div
-        className={`group relative not-prose my-6 border border-neutral-800 bg-neutral-950 ${className || ""}`}
+        className={`group relative not-prose my-6 border border-stone-200 bg-stone-100 dark:border-neutral-800 dark:bg-neutral-950 ${className || ""}`}
       >
         <CodeCopyButton value={normalizedCode} />
-        <pre className="overflow-x-auto px-6 py-4 text-sm text-foreground/90">
+        <pre className="overflow-x-auto px-6 py-4 text-sm text-stone-800 dark:text-foreground/90">
           <code>{normalizedCode}</code>
         </pre>
       </div>
@@ -49,7 +53,7 @@ export function CodeBlock({
 
   return (
     <div
-      className={`group relative not-prose my-6 border-y border-neutral-800 bg-neutral-950 ${className || ""}`}
+      className={`group relative not-prose my-6 border border-stone-200 bg-stone-100 dark:border-neutral-800 dark:bg-neutral-950 ${className || ""}`}
     >
       <CodeCopyButton value={normalizedCode} />
       <div

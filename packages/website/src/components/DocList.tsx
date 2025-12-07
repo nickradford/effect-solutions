@@ -223,29 +223,29 @@ export function DocList({ docs }: DocListProps) {
 
   return (
     <section>
-      <div className="px-6 py-8 bg-neutral-900/30 border-b border-neutral-800">
-        <p className="text-neutral-300 leading-relaxed mb-4">
-          <strong className="font-semibold text-neutral-100">
+      <div className="px-6 py-8 bg-white border-b border-stone-200 dark:bg-neutral-900/30 dark:border-neutral-800">
+        <p className="text-stone-700 dark:text-neutral-300 leading-relaxed mb-4">
+          <strong className="font-semibold text-stone-900 dark:text-neutral-100">
             Effect Solutions
           </strong>{" "}
           is a high-level, prescriptive guide for writing idiomatic Effect
           programs.
         </p>
-        <p className="text-neutral-300 leading-relaxed">
+        <p className="text-stone-700 dark:text-neutral-300 leading-relaxed">
           Begin with{" "}
           <Link
             href="/quick-start"
-            className="group text-blue-400 hover:text-blue-300 no-underline cursor-pointer inline-flex items-center gap-1"
+            className="group text-blue-600 hover:text-blue-500 dark:text-blue-400 dark:hover:text-blue-300 no-underline cursor-pointer inline-flex items-center gap-1"
             onMouseEnter={handleMouseEnter}
             onClick={handleClick}
           >
             Quick Start
-            <span className="text-blue-400/70 group-hover:text-blue-300/70 font-bold">
+            <span className="text-blue-600/70 group-hover:text-blue-500/70 dark:text-blue-400/70 dark:group-hover:text-blue-300/70 font-bold">
               →
             </span>
           </Link>{" "}
           and run the{" "}
-          <strong className="font-semibold text-neutral-100">
+          <strong className="font-semibold text-stone-900 dark:text-neutral-100">
             Agent-Guided Setup
           </strong>
           .
@@ -255,16 +255,16 @@ export function DocList({ docs }: DocListProps) {
         (group) => (
           <div key={group}>
             <div
-              className="w-full h-6 border-b border-neutral-800 block"
+              className="w-full h-6 border-b border-stone-200 block [--stripe-color:rgba(0,0,0,0.1)] dark:border-neutral-800 dark:[--stripe-color:rgb(38,38,38)]"
               style={{
                 backgroundImage:
-                  "repeating-linear-gradient(-45deg, transparent, transparent 8px, rgb(38, 38, 38) 8px, rgb(38, 38, 38) 9px)",
+                  "repeating-linear-gradient(-45deg, transparent, transparent 8px, var(--stripe-color) 8px, var(--stripe-color) 9px)",
               }}
             />
-            <div className="px-6 pb-2 pt-2 text-xs font-semibold tracking-[0.16em] uppercase text-neutral-500">
+            <div className="px-6 pb-2 pt-2 text-xs font-semibold tracking-[0.16em] uppercase text-stone-500 dark:text-neutral-500">
               {group}
             </div>
-            <div className="border-t border-neutral-800" />
+            <div className="border-t border-stone-200 dark:border-neutral-800" />
 
             {groupedDocs[group]?.map((doc, index, arr) => {
               runningIndex += 1;
@@ -279,8 +279,8 @@ export function DocList({ docs }: DocListProps) {
                     }}
                     aria-selected={selectedIndex === currentIndex}
                     className={cn(
-                      "block px-6 py-8 hover:bg-neutral-900/50 cursor-default focus:outline-none focus-visible:outline-none",
-                      selectedIndex === currentIndex && "bg-neutral-900",
+                      "block px-6 py-8 hover:bg-stone-100 dark:hover:bg-neutral-900/50 cursor-default focus:outline-none focus-visible:outline-none",
+                      selectedIndex === currentIndex && "bg-stone-100 dark:bg-neutral-900",
                     )}
                     style={{
                       scrollMarginTop: `${SCROLL_MARGIN_PX}px`,
@@ -292,7 +292,7 @@ export function DocList({ docs }: DocListProps) {
                   >
                     <article>
                       <div className="flex items-center gap-3">
-                        <h2 className="text-[1.05rem] font-semibold uppercase leading-snug text-neutral-100">
+                        <h2 className="text-[1.05rem] font-semibold uppercase leading-snug text-stone-900 dark:text-neutral-100">
                           {doc.title}
                         </h2>
                         {doc.draft && (
@@ -303,20 +303,20 @@ export function DocList({ docs }: DocListProps) {
                       </div>
 
                       {doc.description && (
-                        <p className="mt-3 text-[1.05rem] leading-relaxed text-neutral-300">
+                        <p className="mt-3 text-[1.05rem] leading-relaxed text-stone-700 dark:text-neutral-300">
                           {doc.description}
                         </p>
                       )}
                     </article>
                   </Link>
                   {index < arr.length - 1 && (
-                    <hr className="border-t border-neutral-800" />
+                    <hr className="border-t border-stone-200 dark:border-neutral-800" />
                   )}
                 </div>
               );
             })}
 
-            <div className="border-t border-neutral-800" />
+            <div className="border-t border-stone-200 dark:border-neutral-800" />
           </div>
         ),
       )}

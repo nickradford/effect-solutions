@@ -65,7 +65,7 @@ async function CodeBlock({
 }) {
   if (!className?.startsWith("language-")) {
     return (
-      <span className="font-mono text-foreground/80 bg-neutral-800 px-1">
+      <span className="font-mono bg-stone-200 px-1 text-stone-800 dark:bg-neutral-800 dark:text-foreground/80">
         {children}
       </span>
     );
@@ -77,7 +77,11 @@ async function CodeBlock({
   try {
     const html = await codeToHtml(trimmed, {
       lang: language,
-      theme: "github-dark-default",
+      themes: {
+        light: "github-light-default",
+        dark: "github-dark-default",
+      },
+      defaultColor: "light",
       transformers: [transformerAnnotations()],
     });
     const sanitizedHtml = html
@@ -85,7 +89,7 @@ async function CodeBlock({
       .replace(/\s*tabindex="[^"]*"/gi, "");
 
     return (
-      <div className="not-prose group relative my-6 border-y border-neutral-800 bg-neutral-950">
+      <div className="not-prose group relative my-6 border border-stone-200 bg-stone-100 dark:border-neutral-800 dark:bg-neutral-950">
         <CodeCopyButton value={trimmed} />
         <div
           className="overflow-x-auto"
@@ -96,9 +100,9 @@ async function CodeBlock({
     );
   } catch {
     return (
-      <div className="not-prose group relative my-6 border border-neutral-800 bg-neutral-950">
+      <div className="not-prose group relative my-6 border border-stone-200 bg-stone-100 dark:border-neutral-800 dark:bg-neutral-950">
         <CodeCopyButton value={trimmed} />
-        <pre className="overflow-x-auto p-6 font-mono text-foreground">
+        <pre className="overflow-x-auto p-6 font-mono text-stone-800 dark:text-foreground">
           <code>{trimmed}</code>
         </pre>
       </div>
@@ -115,7 +119,7 @@ export function useMDXComponents(
     h1: ({ children, className, ...props }) => (
       <h1
         className={cn(
-          "text-3xl font-semibold uppercase tracking-[0.3em] text-neutral-400 first:mt-0 mx-6",
+          "text-3xl font-semibold uppercase tracking-[0.3em] text-stone-700 first:mt-0 mx-6 dark:text-neutral-400",
           className,
         )}
         {...props}
@@ -149,16 +153,16 @@ export function useMDXComponents(
         <h2
           id={headingId}
           className={cn(
-            "text-xl font-semibold leading-snug text-neutral-100 tracking-wide flex flex-col gap-6 scroll-mt-[128px]",
+            "text-xl font-semibold leading-snug text-stone-900 tracking-wide flex flex-col gap-6 scroll-mt-[128px] dark:text-neutral-100",
             className,
           )}
           {...props}
         >
           <span
-            className="w-full h-6 border-y border-neutral-800 block"
+            className="w-full h-6 border-y border-stone-200 block [--stripe-color:rgba(0,0,0,0.1)] dark:border-neutral-800 dark:[--stripe-color:rgb(38,38,38)]"
             style={{
               backgroundImage:
-                "repeating-linear-gradient(-45deg, transparent, transparent 8px, rgb(38, 38, 38) 8px, rgb(38, 38, 38) 9px)",
+                "repeating-linear-gradient(-45deg, transparent, transparent 8px, var(--stripe-color) 8px, var(--stripe-color) 9px)",
             }}
           />
           <a
@@ -168,7 +172,7 @@ export function useMDXComponents(
           >
             {isWorkedExample ? (
               <div className="flex flex-col gap-1">
-                <span className="flex items-center gap-2 text-sm text-neutral-500 uppercase tracking-wider">
+                <span className="flex items-center gap-2 text-sm text-stone-500 uppercase tracking-wider dark:text-neutral-500">
                   <PencilIcon size={16} weight="fill" />
                   Example
                 </span>
@@ -179,9 +183,9 @@ export function useMDXComponents(
                 <AsteriskIcon
                   size={18}
                   weight="bold"
-                  className="text-neutral-500 shrink-0"
+                  className="shrink-0 text-stone-500 dark:text-neutral-500"
                 />
-                <span className="underline-offset-4 decoration-neutral-700">
+                <span className="underline-offset-4 decoration-stone-400 dark:decoration-neutral-700">
                   {children}
                 </span>
               </>
@@ -194,7 +198,7 @@ export function useMDXComponents(
       <h3
         id={headingIdFromChildren(id, children)}
         className={cn(
-          "text-lg font-semibold leading-snug text-neutral-200 mx-6",
+          "text-lg font-semibold leading-snug text-stone-900 mx-6 dark:text-neutral-200",
           className,
         )}
         {...props}
@@ -205,7 +209,7 @@ export function useMDXComponents(
     p: ({ children, className, ...props }) => (
       <p
         className={cn(
-          "text-[1.05rem] leading-relaxed text-neutral-300 mx-6",
+          "text-[1.05rem] leading-relaxed text-stone-700 mx-6 dark:text-neutral-300",
           className,
         )}
         {...props}
@@ -216,7 +220,7 @@ export function useMDXComponents(
     ul: ({ children, className, ...props }) => (
       <ul
         className={cn(
-          "space-y-2 text-[1.05rem] text-neutral-300 mx-6 list-[square] list-inside marker:text-neutral-600",
+          "space-y-2 text-[1.05rem] text-stone-700 mx-6 list-[square] list-inside marker:text-stone-400 dark:text-neutral-300 dark:marker:text-neutral-600",
           className,
         )}
         {...props}
@@ -227,7 +231,7 @@ export function useMDXComponents(
     ol: ({ children, className, ...props }) => (
       <ol
         className={cn(
-          "space-y-3 text-[1.05rem] text-neutral-300 mx-6 list-decimal list-inside",
+          "space-y-3 text-[1.05rem] text-stone-700 mx-6 list-decimal list-inside dark:text-neutral-300",
           className,
         )}
         {...props}
@@ -236,7 +240,7 @@ export function useMDXComponents(
       </ol>
     ),
     li: ({ children, className, ...props }) => (
-      <li className={cn("pl-2 text-neutral-300", className)} {...props}>
+      <li className={cn("pl-2 text-stone-700 dark:text-neutral-300", className)} {...props}>
         {children}
       </li>
     ),
@@ -253,11 +257,11 @@ export function useMDXComponents(
       <div className="not-prose text-red-500">{children}</div>
     ),
     blockquote: ({ children }) => (
-      <blockquote className="mx-6 mb-6 border border-neutral-700/70 rounded-none py-5 text-[1.05rem] text-neutral-200 bg-neutral-900/50">
+      <blockquote className="mx-6 mb-6 border border-stone-200 rounded-none py-5 text-[1.05rem] text-stone-800 bg-stone-100 dark:border-neutral-700/70 dark:text-neutral-200 dark:bg-neutral-900/50">
         {children}
       </blockquote>
     ),
-    hr: () => <hr className="border-t border-neutral-800 my-6" />,
+    hr: () => <hr className="border-t border-stone-200 my-6 dark:border-neutral-800" />,
     sup: ({ children }: { children: ReactNode }) => {
       const childArray = Children.toArray(children);
       if (childArray.length === 1) {
@@ -319,9 +323,9 @@ export function useMDXComponents(
       <MarginAside {...props}>{children}</MarginAside>
     ),
     table: ({ children, className, ...props }) => (
-      <div className="my-6 border-y border-neutral-800 overflow-x-auto">
+      <div className="my-6 border-y border-stone-200 overflow-x-auto dark:border-neutral-800">
         <table
-          className={cn("w-full text-[1.05rem] text-neutral-300", className)}
+          className={cn("w-full text-[1.05rem] text-stone-700 dark:text-neutral-300", className)}
           {...props}
         >
           {children}
@@ -330,7 +334,7 @@ export function useMDXComponents(
     ),
     thead: ({ children, ...props }) => (
       <thead
-        className="border-b border-neutral-800 text-neutral-100 bg-neutral-900/30"
+        className="border-b border-stone-200 bg-stone-100 text-stone-900 dark:border-neutral-800 dark:bg-neutral-900/30 dark:text-neutral-100"
         {...props}
       >
         {children}
@@ -338,14 +342,14 @@ export function useMDXComponents(
     ),
     tbody: ({ children, ...props }) => <tbody {...props}>{children}</tbody>,
     tr: ({ children, ...props }) => (
-      <tr className="border-b border-neutral-800 last:border-b-0" {...props}>
+      <tr className="border-b border-stone-200 last:border-b-0 dark:border-neutral-800" {...props}>
         {children}
       </tr>
     ),
     th: ({ children, className, ...props }) => (
       <th
         className={cn(
-          "px-6 py-3 text-left font-semibold text-neutral-100 border-r border-neutral-800 last:border-r-0",
+          "px-6 py-3 text-left font-semibold text-stone-900 border-r border-stone-200 last:border-r-0 dark:text-neutral-100 dark:border-neutral-800",
           className,
         )}
         {...props}
@@ -356,7 +360,7 @@ export function useMDXComponents(
     td: ({ children, className, ...props }) => (
       <td
         className={cn(
-          "px-6 py-3 border-r border-neutral-800 last:border-r-0",
+          "px-6 py-3 border-r border-stone-200 last:border-r-0 dark:border-neutral-800",
           className,
         )}
         {...props}

@@ -22,7 +22,7 @@ export function EffectOrFooter() {
   return (
     <motion.div
       ref={ref}
-      className="flex items-center justify-center gap-2 py-8 text-xs font-bold tracking-[0.16em] uppercase text-neutral-500"
+      className="flex items-center justify-center gap-2 py-8 text-xs font-bold tracking-[0.16em] uppercase text-stone-500 dark:text-neutral-500"
       initial={{ filter: "brightness(1)" }}
       animate={
         isInView
@@ -45,7 +45,7 @@ export function EffectOrFooter() {
                 href="https://effect.website"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-neutral-400 transition-colors cursor-default"
+                className="hover:text-stone-700 dark:hover:text-neutral-400 transition-colors cursor-default"
                 {...navSfxProps}
               >
                 {word}
@@ -60,7 +60,7 @@ export function EffectOrFooter() {
         href="https://effect.website/docs/error-management/unexpected-errors/#ordie"
         target="_blank"
         rel="noopener noreferrer"
-        className="hover:text-neutral-400 transition-colors cursor-default"
+        className="hover:text-stone-700 dark:hover:text-neutral-400 transition-colors cursor-default"
         {...navSfxProps}
       >
         <SkullIcon className="h-4 w-4" weight="fill" />

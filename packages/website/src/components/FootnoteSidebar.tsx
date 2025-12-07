@@ -79,7 +79,7 @@ export function FootnoteSidebar({ className, style }: FootnoteSidebarProps) {
   return (
     <aside
       className={cn(
-        "hidden lg:block pointer-events-none text-sm text-neutral-300",
+        "hidden lg:block pointer-events-none text-sm text-stone-600 dark:text-neutral-300",
         className,
       )}
       style={style}
@@ -102,33 +102,33 @@ export function FootnoteSidebar({ className, style }: FootnoteSidebarProps) {
                   ? `Footnote ${note.id}`
                   : (note.label ?? "Margin note")
               }
-              className="mb-6 border-t border-neutral-800 pt-3 leading-relaxed text-neutral-300"
+              className="mb-6 border-t border-stone-200 dark:border-neutral-800 pt-3 leading-relaxed text-stone-700 dark:text-neutral-300"
             >
               {note.kind === "footnote" ? (
                 <div className="space-y-2">
                   <a
                     href={`#${note.anchorId}`}
-                    className="text-blue-400 hover:text-blue-300 no-underline font-medium"
+                    className="text-blue-600 hover:text-blue-500 dark:text-blue-400 dark:hover:text-blue-300 no-underline font-medium"
                   >
                     [{note.id}]
                   </a>
                   <div
                     // biome-ignore lint/security/noDangerouslySetInnerHtml: nope
                     dangerouslySetInnerHTML={{ __html: note.content }}
-                    className="text-neutral-300"
+                    className="text-stone-700 dark:text-neutral-300"
                   />
                 </div>
               ) : (
-                <div className="space-y-2 text-neutral-300">
+                <div className="space-y-2 text-stone-700 dark:text-neutral-300">
                   {note.label ? (
-                    <span className="block font-semibold uppercase tracking-[0.18em] text-neutral-500">
+                    <span className="block font-semibold uppercase tracking-[0.18em] text-stone-500 dark:text-neutral-500">
                       {note.label}
                     </span>
                   ) : null}
                   <div
                     // biome-ignore lint/security/noDangerouslySetInnerHtml: nope
                     dangerouslySetInnerHTML={{ __html: note.content }}
-                    className="text-neutral-300 [&_*]:text-base [&_*]:mx-0"
+                    className="text-stone-700 dark:text-neutral-300 [&_*]:text-base [&_*]:mx-0 [&_*]:text-stone-700 dark:[&_*]:text-neutral-300"
                   />
                 </div>
               )}

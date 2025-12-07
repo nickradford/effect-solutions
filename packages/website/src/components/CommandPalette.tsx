@@ -63,18 +63,18 @@ export function CommandPalette({
             </Dialog.Description>
           </VisuallyHidden>
 
-          <Command className="w-full overflow-hidden bg-background border border-border shadow-2xl">
+          <Command className="w-full overflow-hidden bg-white dark:bg-background border border-stone-200 dark:border-border shadow-2xl">
             <Command.Input
               value={search}
               onValueChange={setSearch}
               placeholder="Search docs..."
-              className="w-full px-4 py-3 text-lg bg-transparent border-none outline-none text-foreground placeholder:text-zinc-500"
+              className="w-full px-4 py-3 text-lg bg-transparent border-none outline-none text-stone-900 dark:text-foreground placeholder:text-stone-400 dark:placeholder:text-zinc-500"
             />
             <Command.List
               ref={listRef}
-              className="max-h-[60vh] overflow-y-auto border-t border-border p-2"
+              className="max-h-[60vh] overflow-y-auto border-t border-stone-200 dark:border-border p-2"
             >
-              <Command.Empty className="py-6 text-center text-zinc-500">
+              <Command.Empty className="py-6 text-center text-stone-500 dark:text-zinc-500">
                 No results found.
               </Command.Empty>
 
@@ -88,13 +88,13 @@ export function CommandPalette({
                     ...doc.keywords,
                   ].filter(Boolean)}
                   onSelect={handleSelect}
-                  className="flex flex-col gap-1 px-3 py-3 cursor-pointer data-[selected='true']:bg-zinc-800/50 text-foreground"
+                  className="flex flex-col gap-1 px-3 py-3 cursor-pointer text-stone-900 dark:text-foreground data-[selected='true']:bg-stone-100 dark:data-[selected='true']:bg-zinc-800/50"
                 >
                   <span className="font-medium font-mono text-sm">
                     {doc.title}
                   </span>
                   {doc.description && (
-                    <span className="text-xs text-zinc-400 truncate">
+                    <span className="text-xs text-stone-500 dark:text-zinc-400 truncate">
                       {doc.description}
                     </span>
                   )}

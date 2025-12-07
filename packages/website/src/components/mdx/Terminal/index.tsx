@@ -314,12 +314,12 @@ export function TerminalDemo() {
       <style>{`@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }`}</style>
       {/* biome-ignore lint/a11y/noStaticElementInteractions: focus delegation */}
       <div
-        className="not-prose my-6 border-y border-neutral-800 bg-neutral-950 font-mono text-sm"
+        className="not-prose my-6 border border-stone-200 bg-white font-mono text-sm dark:border-neutral-800 dark:bg-neutral-950"
         onClick={handleContainerClick}
         onKeyDown={undefined}
       >
-        <div className="flex items-center justify-between border-b border-neutral-800 px-4 py-2">
-          <span className="text-neutral-500">Task Manager</span>
+        <div className="flex items-center justify-between border-b border-stone-200 bg-stone-50 px-4 py-2 text-stone-500 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-500">
+          <span>Task Manager</span>
           <div className="flex items-center gap-3">
             <a
               href={TERMINAL_SOURCE_URL}
@@ -330,7 +330,7 @@ export function TerminalDemo() {
                 playClickSfx();
               }}
               onMouseEnter={handleHover}
-              className="text-xs text-neutral-500 hover:text-neutral-300 transition-colors"
+              className="text-xs text-stone-500 transition-colors hover:text-stone-700 dark:text-neutral-500 dark:hover:text-neutral-300"
             >
               Source
             </a>
@@ -338,7 +338,7 @@ export function TerminalDemo() {
               type="button"
               onClick={handleReset}
               onMouseEnter={handleHover}
-              className="text-xs text-neutral-500 hover:text-neutral-300 transition-colors"
+              className="text-xs text-stone-500 transition-colors hover:text-stone-700 dark:text-neutral-500 dark:hover:text-neutral-300"
             >
               Reset
             </button>
@@ -349,12 +349,14 @@ export function TerminalDemo() {
           {history.map((entry, i) => (
             // biome-ignore lint/suspicious/noArrayIndexKey: append-only list
             <div key={i}>
-              {i > 0 && <div className="border-t border-neutral-800/50" />}
+              {i > 0 && (
+                <div className="border-t border-stone-200/70 dark:border-neutral-800/50" />
+              )}
               <div className="px-4 py-3">
                 <div className="text-green-500">{entry.input}</div>
                 {entry.output && (
                   <div
-                    className={`whitespace-pre-wrap mt-1 ${entry.isError ? "text-red-400" : "text-neutral-400"}`}
+                    className={`whitespace-pre-wrap mt-1 ${entry.isError ? "text-red-500" : "text-stone-600 dark:text-neutral-400"}`}
                   >
                     <AnsiText text={entry.output} />
                   </div>
@@ -364,12 +366,12 @@ export function TerminalDemo() {
           ))}
 
           {history.length > 0 && (
-            <div className="border-t border-neutral-800/50" />
+            <div className="border-t border-stone-200/70 dark:border-neutral-800/50" />
           )}
 
           <form onSubmit={handleSubmit} className="relative px-4 py-3">
             <div className="flex items-center">
-              <span className="text-neutral-500">tasks&nbsp;</span>
+              <span className="text-stone-500 dark:text-neutral-500">tasks&nbsp;</span>
               {input ? (
                 <span className="relative">
                   <span className="text-green-500">{nbsp(beforeCursor)}</span>
@@ -382,7 +384,7 @@ export function TerminalDemo() {
                   )}
                   <span className="text-green-500">{nbsp(afterCursor)}</span>
                   {cursorAtEnd && (
-                    <span className="text-neutral-600">{autocomplete}</span>
+                    <span className="text-stone-500 dark:text-neutral-600">{autocomplete}</span>
                   )}
                 </span>
               ) : (
@@ -401,7 +403,7 @@ export function TerminalDemo() {
                       animate={{ opacity: 1, x: 0 }}
                       exit={{ opacity: 0, x: 4 }}
                       transition={{ duration: 0.15, ease: "easeOut" }}
-                      className="text-neutral-600 whitespace-nowrap pointer-events-none"
+                      className="text-stone-400 whitespace-nowrap pointer-events-none dark:text-neutral-600"
                     >
                       {PLACEHOLDER_HINTS[hintIndex]}
                     </motion.span>

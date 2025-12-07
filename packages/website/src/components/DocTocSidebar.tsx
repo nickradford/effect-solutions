@@ -282,7 +282,7 @@ export function DocTocSidebar({
         <div key={id}>
           {showGap && (
             <div
-              className="absolute left-6 -translate-x-1/2 w-[6px] bg-neutral-950"
+              className="absolute left-6 -translate-x-1/2 w-[6px] bg-stone-100 dark:bg-neutral-950"
               style={{
                 top: `${y - gapHeight / 2}px`,
                 height: `${gapHeight}px`,
@@ -300,14 +300,14 @@ export function DocTocSidebar({
             {showDot && (
               <span
                 className={cn(
-                  "block h-[2px] w-[2px] bg-neutral-50 transition-none",
+                  "block h-[2px] w-[2px] bg-stone-900 dark:bg-neutral-50 transition-none",
                   isActive ? "opacity-100" : "opacity-60",
                 )}
               />
             )}
             <span
               className={cn(
-                "absolute top-1/2 -translate-y-1/2 px-2 py-1 text-xs text-neutral-100 whitespace-nowrap text-left transition-none",
+                "absolute top-1/2 -translate-y-1/2 px-2 py-1 text-xs text-stone-900 dark:text-neutral-100 whitespace-nowrap text-left transition-none",
                 isHoveringNearby
                   ? "opacity-40 group-hover:opacity-100"
                   : "opacity-0",
@@ -365,7 +365,7 @@ export function DocTocSidebar({
   return (
     <aside
       className={cn(
-        "hidden 2xl:block text-sm text-neutral-300 pointer-events-none group/sidebar",
+        "hidden 2xl:block text-sm text-stone-600 dark:text-neutral-300 pointer-events-none group/sidebar",
         className,
       )}
       style={style}
@@ -380,14 +380,14 @@ export function DocTocSidebar({
         }}
       >
         <div
-          className="absolute left-6 w-[2px] -translate-x-1/2 bg-neutral-700"
+          className="absolute left-6 w-[2px] -translate-x-1/2 bg-stone-300 dark:bg-neutral-700"
           style={{
             top: sidebarHeight > 0 ? `${railInset}px` : 0,
             height: sidebarHeight > 0 ? `${Math.max(railHeight, 1)}px` : "100%",
           }}
         />
         <div
-          className="absolute left-6 -translate-x-1/2 w-[2px] bg-neutral-200/80"
+          className="absolute left-6 -translate-x-1/2 w-[2px] bg-stone-500/70 dark:bg-neutral-200/80"
           style={{
             top:
               sidebarHeight > 0
