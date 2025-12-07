@@ -28,13 +28,13 @@ export function DocFooter({ docTitles, orderedSlugs }: DocFooterProps) {
 
   if (!isDocPage) {
     return (
-      <footer className="relative no-prose h-16 sm:sticky sm:bottom-0 z-40 bg-background/95 backdrop-blur supports-[backdrop-filter]:backdrop-blur border-t border-neutral-800">
-        <div className="max-w-screen-md mx-auto flex items-center justify-end w-full px-6 border-x border-neutral-800 h-full">
+      <footer className="relative no-prose h-16 sm:sticky sm:bottom-0 z-40 bg-white/90 dark:bg-background/95 backdrop-blur supports-[backdrop-filter]:backdrop-blur border-t border-stone-200 dark:border-neutral-800">
+        <div className="max-w-screen-md mx-auto flex items-center justify-end w-full px-6 border-x border-stone-200 dark:border-neutral-800 h-full">
           <Link
             href={KIT_TWITTER_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 text-sm font-normal uppercase tracking-wider text-neutral-500 hover:text-neutral-300 no-underline !select-none cursor-default"
+            className="flex items-center gap-2 text-sm font-normal uppercase tracking-wider text-stone-500 hover:text-stone-700 dark:text-neutral-500 dark:hover:text-neutral-300 no-underline !select-none cursor-default"
             onMouseEnter={() => {
               setIsKitHovered(true);
               playHoverSfx();
@@ -73,21 +73,21 @@ export function DocFooter({ docTitles, orderedSlugs }: DocFooterProps) {
   const nextTitle = nextSlug ? docTitles[nextSlug] : null;
 
   return (
-    <footer className="relative no-prose h-16 sm:sticky sm:bottom-0 z-40 bg-background/95 backdrop-blur supports-[backdrop-filter]:backdrop-blur">
+    <footer className="relative no-prose h-16 sm:sticky sm:bottom-0 z-40 bg-white/90 dark:bg-background/95 backdrop-blur supports-[backdrop-filter]:backdrop-blur">
       <div
-        className="absolute top-0 border-t border-neutral-800"
+        className="absolute top-0 border-t border-stone-200 dark:border-neutral-800"
         style={{
           left: "calc(-50vw + 50%)",
           right: "calc(-50vw + 50%)",
           width: "100vw",
         }}
       />
-      <div className="max-w-screen-md mx-auto flex items-center justify-between w-full px-6 border-x border-neutral-800 h-full">
+      <div className="max-w-screen-md mx-auto flex items-center justify-between w-full px-6 border-x border-stone-200 dark:border-neutral-800 h-full">
         {isDocPage ? (
           prevSlug && prevTitle ? (
             <Link
               href={`/${prevSlug}`}
-              className="flex items-center gap-3 text-sm font-normal uppercase tracking-wider text-neutral-500 hover:text-neutral-300 no-underline !select-none cursor-default"
+              className="flex items-center gap-3 text-sm font-normal uppercase tracking-wider text-stone-500 hover:text-stone-700 dark:text-neutral-500 dark:hover:text-neutral-300 no-underline !select-none cursor-default"
               onMouseEnter={playHoverSfx}
               onClick={playClickSfx}
             >
@@ -97,7 +97,7 @@ export function DocFooter({ docTitles, orderedSlugs }: DocFooterProps) {
           ) : (
             <Link
               href="/"
-              className="flex items-center gap-3 text-sm font-normal uppercase tracking-wider text-neutral-500 hover:text-neutral-300 no-underline !select-none cursor-default"
+              className="flex items-center gap-3 text-sm font-normal uppercase tracking-wider text-stone-500 hover:text-stone-700 dark:text-neutral-500 dark:hover:text-neutral-300 no-underline !select-none cursor-default"
               onMouseEnter={playHoverSfx}
               onClick={playClickSfx}
             >
@@ -111,7 +111,7 @@ export function DocFooter({ docTitles, orderedSlugs }: DocFooterProps) {
         {nextSlug && nextTitle ? (
           <Link
             href={`/${nextSlug}`}
-            className="flex items-center gap-3 text-sm font-normal uppercase tracking-wider text-neutral-500 hover:text-neutral-300 no-underline !select-none cursor-default"
+            className="flex items-center gap-3 text-sm font-normal uppercase tracking-wider text-stone-500 hover:text-stone-700 dark:text-neutral-500 dark:hover:text-neutral-300 no-underline !select-none cursor-default"
             onMouseEnter={playHoverSfx}
             onClick={playClickSfx}
           >

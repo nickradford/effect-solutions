@@ -4,13 +4,16 @@ import {
   ArrowLeftIcon,
   BriefcaseIcon,
   GithubLogoIcon,
+  MoonStarsIcon,
   SpeakerSimpleHighIcon,
   SpeakerSimpleSlashIcon,
+  SunDimIcon,
 } from "@phosphor-icons/react";
 import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type FocusEvent, useCallback, useEffect, useState } from "react";
+import { useTheme } from "@/lib/theme";
 import { normalizeDocSlug } from "@/lib/normalizeDocSlug";
 import { useLessonSfxHandlers } from "@/lib/useLessonNavSfx";
 import { useSoundSettings } from "@/lib/useSoundSettings";
@@ -59,6 +62,7 @@ export function DocHeader({ docTitles }: DocHeaderProps) {
   } = useLessonSfxHandlers();
   const { isMuted, toggleMute } = useSoundSettings();
   const { playTone } = useTonePlayer();
+  const { theme, toggleTheme } = useTheme();
 
   const updateHoverState = useCallback((nextHovered: boolean) => {
     setIsHovered((previous) => {
@@ -96,6 +100,11 @@ export function DocHeader({ docTitles }: DocHeaderProps) {
   const handleClick = useCallback(() => {
     playClickSfx();
   }, [playClickSfx]);
+
+  const handleToggleTheme = useCallback(() => {
+    playClickSfx();
+    toggleTheme();
+  }, [playClickSfx, toggleTheme]);
 
   const handleMuteButtonHover = useCallback(() => {
     playHoverSfx();
@@ -181,7 +190,7 @@ export function DocHeader({ docTitles }: DocHeaderProps) {
     isHovered && !isDocsListPage ? `arrow-${hoverAnimationId}` : "book";
 
   return (
-    <header className="relative h-16 sm:sticky sm:top-0 z-40 bg-background/95 backdrop-blur supports-[backdrop-filter]:backdrop-blur bottom-0 border-b border-neutral-800">
+    <header className="relative h-16 sm:sticky sm:top-0 z-40 bg-white/90 dark:bg-background/95 backdrop-blur supports-[backdrop-filter]:backdrop-blur bottom-0 border-b border-stone-200 dark:border-neutral-800">
       {/* <div
         className="absolute bottom-0 border-b border-neutral-800"
         style={{
@@ -190,7 +199,7 @@ export function DocHeader({ docTitles }: DocHeaderProps) {
           width: "100vw",
         }}
       /> */}
-      <div className="max-w-screen-md mx-auto border-x border-neutral-800 flex items-center justify-between h-full">
+      <div className="max-w-screen-md mx-auto border-x border-stone-200 dark:border-neutral-800 flex items-center justify-between h-full">
         <Link
           href="/"
           className="group flex-1 h-full cursor-default"
@@ -200,7 +209,7 @@ export function DocHeader({ docTitles }: DocHeaderProps) {
           onMouseEnter={handleMouseEnter}
           onMouseLeave={handleMouseLeave}
         >
-          <div className="flex items-center px-6 h-full hover:bg-neutral-900/50">
+          <div className="flex items-center px-6 h-full hover:bg-stone-100 dark:hover:bg-neutral-900/50">
             <div className="flex items-center text-sm font-normal uppercase tracking-wider">
               <div className="relative w-5 h-5">
                 <AnimatePresence mode="popLayout" initial={false}>
@@ -244,7 +253,7 @@ export function DocHeader({ docTitles }: DocHeaderProps) {
           href="https://github.com/kitlangton/effect-solutions"
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-center h-16 w-16 py-6 border-l border-neutral-800 hover:bg-neutral-900/50"
+          className="flex items-center justify-center h-16 w-16 py-6 border-l border-stone-200 hover:bg-stone-100 dark:border-neutral-800 dark:hover:bg-neutral-900/50"
           aria-label="View on GitHub"
           {...navSfxProps}
         >
@@ -252,9 +261,23 @@ export function DocHeader({ docTitles }: DocHeaderProps) {
         </a>
         <button
           type="button"
+          onClick={handleToggleTheme}
+          onMouseEnter={playHoverSfx}
+          onFocus={handleFocusVisible}
+          className="flex items-center justify-center h-16 w-16 py-6 border-l border-stone-200 hover:bg-stone-100 dark:border-neutral-800 dark:hover:bg-neutral-900/50"
+          aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+        >
+          {theme === "dark" ? (
+            <SunDimIcon className="h-4 w-4" weight="regular" />
+          ) : (
+            <MoonStarsIcon className="h-4 w-4" weight="regular" />
+          )}
+        </button>
+        <button
+          type="button"
           onClick={handleToggleMute}
           onMouseEnter={handleMuteButtonHover}
-          className="flex items-center justify-center h-16 w-16 py-6 border-l border-neutral-800 hover:bg-neutral-900/50"
+          className="flex items-center justify-center h-16 w-16 py-6 border-l border-stone-200 hover:bg-stone-100 dark:border-neutral-800 dark:hover:bg-neutral-900/50"
           aria-label={isMuted ? "Unmute sounds" : "Mute sounds"}
         >
           {isMuted ? (

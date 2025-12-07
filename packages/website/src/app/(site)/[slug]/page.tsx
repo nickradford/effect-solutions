@@ -87,10 +87,10 @@ export default async function DocPage({ params }: DocPageProps) {
           title={doc.title}
         />
 
-        <main className="mx-auto max-w-screen-md border-x border-neutral-800 flex-1 w-full min-h-[calc(100vh-8rem)]">
+        <main className="mx-auto max-w-screen-md border-x border-stone-200 dark:border-neutral-800 flex-1 w-full min-h-[calc(100vh-8rem)] bg-white/70 dark:bg-transparent">
           <div className="relative">
             <FootnoteArticleShell>
-              <article className="prose prose-lg prose-invert max-w-none py-6">
+              <article className="prose prose-lg max-w-none py-6 dark:prose-invert">
                 <MDXRemote
                   source={doc.content}
                   components={components}
