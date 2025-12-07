@@ -91,7 +91,7 @@ export function MarginAside({
       </span>
       <aside
         className={cn(
-          "mt-6 border-t border-neutral-800/70 pt-3 text-xs text-neutral-300 lg:hidden [&_*]:text-xs [&_*]:leading-relaxed [&_*]:mx-0",
+          "mt-6 border-t border-stone-200 pt-3 text-xs text-stone-700 lg:hidden [&_*]:text-xs [&_*]:leading-relaxed [&_*]:mx-0 dark:border-neutral-800/70 dark:text-neutral-300",
           className,
         )}
         role="note"
@@ -99,7 +99,7 @@ export function MarginAside({
         {...props}
       >
         {label ? (
-          <span className="mb-1 block text-xs font-semibold uppercase tracking-[0.18em] text-neutral-500">
+          <span className="mb-1 block text-xs font-semibold uppercase tracking-[0.18em] text-stone-500 dark:text-neutral-500">
             {label}
           </span>
         ) : null}

@@ -111,8 +111,8 @@ export function CodeCopyButton({ value, className }: CodeCopyButtonProps) {
       ref={buttonRef}
       type="button"
       className={cn(
-        "pointer-events-auto absolute top-3 right-3 flex items-center border border-neutral-700/80 bg-neutral-950/80 px-3 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-neutral-400 overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-500 hover:text-white hover:border-neutral-500",
-        copied && "text-emerald-300 border-emerald-400/70",
+        "pointer-events-auto absolute top-3 right-3 flex items-center border border-stone-300/80 bg-white/80 px-3 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-stone-500 shadow-sm backdrop-blur focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-400 hover:text-stone-900 hover:border-stone-400 dark:border-neutral-700/80 dark:bg-neutral-950/80 dark:text-neutral-400 dark:hover:text-white dark:hover:border-neutral-500",
+        copied && "text-emerald-600 border-emerald-500/70 dark:text-emerald-300 dark:border-emerald-400/70",
         className,
       )}
       aria-label="Copy code snippet"

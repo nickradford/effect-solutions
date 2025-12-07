@@ -283,7 +283,7 @@ export function DocTocSidebar({
           {showGap && (
             <div
               className="absolute left-6 -translate-x-1/2 w-[6px] bg-stone-100 dark:bg-neutral-950"
-
+              style={{
                 top: `${y - gapHeight / 2}px`,
                 height: `${gapHeight}px`,
               }}

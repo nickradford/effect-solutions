@@ -192,7 +192,7 @@ export function DocHeader({ docTitles }: DocHeaderProps) {
   return (
     <header className="relative h-16 sm:sticky sm:top-0 z-40 bg-white/90 dark:bg-background/95 backdrop-blur supports-[backdrop-filter]:backdrop-blur bottom-0 border-b border-stone-200 dark:border-neutral-800">
       {/* <div
-        className="absolute bottom-0 border-b border-neutral-800"
+        className="absolute bottom-0 border-b border-stone-200 dark:border-neutral-800"
         style={{
           left: "calc(-50vw + 50%)",
           right: "calc(-50vw + 50%)",

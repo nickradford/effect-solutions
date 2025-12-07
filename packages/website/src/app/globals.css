@@ -121,6 +121,19 @@
   border-radius: 0;
 }
 
+pre.shiki code span {
+  color: inherit;
+}
+
+:root.dark pre.shiki,
+:root.dark pre.shiki code {
+  color: var(--shiki-dark, inherit);
+}
+
+:root.dark pre.shiki span {
+  color: var(--shiki-dark, inherit) !important;
+}
+
 .prose h2 {
   letter-spacing: 0.02em;
   margin-top: 0rem;
